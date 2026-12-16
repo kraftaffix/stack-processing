@@ -1,3 +1,10 @@
+// stack-processing
+// Cris Joseph B. Baculio
+// December 16, 2026
+// a game where you try to stack moving platforms as high as you can using your timing skills
+// left click or space bar to place the platforms
+// used google antigravity for the initial stacking game and modified the code to include scoring and retry game
+
 ArrayList<float[]> stack = new ArrayList<float[]>(); // [x, y, width]
 float x = 0, y = 530, w = 200, speed = 4;
 int score = 0;
