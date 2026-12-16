@@ -5,6 +5,17 @@ boolean gameOver = false;
 
 void setup() {
   size(400, 600);
+  reset();
+}
+
+void reset() {
+  stack.clear();
+  x = 0;
+  y = 530;
+  w = 200;
+  speed = 4;
+  score = 0;
+  gameOver = false;
   stack.add(new float[]{100, 560, w}); // Base block
 }
 
@@ -33,10 +44,14 @@ void draw() {
   fill(255);
   textSize(24);
   text("Score: " + score, 20, 40);
+  if (gameOver) text("GAME OVER - Click to Retry", 45, height / 2);
 }
 
 void place() {
-  if (gameOver) return;
+  if (gameOver) {
+    reset();
+    return;
+  }
   
   float[] top = stack.get(stack.size() - 1);
   float left = max(x, top[0]);
