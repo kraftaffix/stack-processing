@@ -1,0 +1,53 @@
+ArrayList<float[]> stack = new ArrayList<float[]>(); // [x, y, width]
+float x = 0, y = 530, w = 200, speed = 4;
+boolean gameOver = false;
+
+void setup() {
+  size(400, 600);
+  stack.add(new float[]{100, 560, w}); // Base block
+}
+
+void draw() {
+  background(30);
+  
+  // Simple camera scroll when stack reaches upper half
+  translate(0, max(0, (height / 2) - y));
+  
+  // Draw placed blocks
+  fill(200);
+  for (float[] b : stack) {
+    rect(b[0], b[1], b[2], 30);
+  }
+  
+  // Move and draw active block
+  if (!gameOver) {
+    x += speed;
+    if (x < 0 || x + w > width) speed *= -1;
+    fill(255);
+    rect(x, y, w, 30);
+  }
+}
+
+void place() {
+  if (gameOver) return;
+  
+  float[] top = stack.get(stack.size() - 1);
+  float left = max(x, top[0]);
+  float right = min(x + w, top[0] + top[2]);
+  
+  // Missed completely
+  if (right <= left) {
+    gameOver = true;
+    return;
+  }
+  
+  // Trim block to overlap and spawn next
+  w = right - left;
+  stack.add(new float[]{left, y, w});
+  y -= 30;
+  x = 0;
+  speed = abs(speed) + 0.2;
+}
+
+void mousePressed() { place(); }
+void keyPressed() { if (key == ' ') place(); }
