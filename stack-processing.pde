@@ -1,5 +1,6 @@
 ArrayList<float[]> stack = new ArrayList<float[]>(); // [x, y, width]
 float x = 0, y = 530, w = 200, speed = 4;
+int score = 0;
 boolean gameOver = false;
 
 void setup() {
@@ -11,6 +12,7 @@ void draw() {
   background(30);
   
   // Simple camera scroll when stack reaches upper half
+  pushMatrix();
   translate(0, max(0, (height / 2) - y));
   
   // Draw placed blocks
@@ -26,6 +28,11 @@ void draw() {
     fill(255);
     rect(x, y, w, 30);
   }
+  popMatrix();
+  
+  fill(255);
+  textSize(24);
+  text("Score: " + score, 20, 40);
 }
 
 void place() {
@@ -44,6 +51,7 @@ void place() {
   // Trim block to overlap and spawn next
   w = right - left;
   stack.add(new float[]{left, y, w});
+  score++;
   y -= 30;
   x = 0;
   speed = abs(speed) + 0.2;
